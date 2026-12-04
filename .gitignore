@@ -4,6 +4,7 @@
 !*/
 !*.mp4
 !.gitignore
+!README.md
 !source/**/*.mp4
 !source/**/*.mov
 !source/**/*.jpg
