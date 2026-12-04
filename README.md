@@ -26,7 +26,7 @@ Direction from the data so far: **real footage and a confessional hook beat lyri
 | `render/` | **Python scripts that make the shorts**, plus `sheet_*.png` preview contact sheets (section 4) |
 | `footage/` | Raw video: `dance1.mp4` (lip-sync performance), `mv1/` (B-roll of KAIN), `winter/` (Mixkit stock scenery) |
 | `src/cover.webp` | The single's cover art. Every script uses it |
-| `audio/` | The song as an MP3 (`me_and_my_death.mp3`). **Missing right now; the scripts can't render without it** (section 4). Never commit the WAV master: the repo is public |
+| `audio/` | The song as an MP3 (`me_and_my_death.mp3`). 320 kbps; every script needs it (section 4). Never commit the WAV master: the repo is public |
 | `photos/` | New photos from the artist (empty so far) |
 | `posting/` | The posting schedule and the Metricool import builder (section 5) |
 | `docs/CATALOG.md` | Every source file: what's in it, what it's good for, which shorts use it |
@@ -90,7 +90,9 @@ Every script reads the song through `SONG` in `render/mamd.py`, which looks in t
 2. `audio/me_and_my_death.mp3` (the repo copy, a high-bitrate MP3)
 3. `D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\me and my death FINAL BOUNCE.wav` (the WAV master on the artist's PC)
 
-**The repo is public** (Buffer pulls videos through jsDelivr, which only works for public repos), so only the MP3 is committed. `.gitignore` blocks `.wav`, `.flac` and `.aif(f)` everywhere. **The MP3 isn't in the repo yet**, so cloud sessions can't render until it's added under that exact name.
+**The repo is public** (Buffer pulls videos through jsDelivr, which only works for public repos), so only the MP3 is committed. `.gitignore` blocks `.wav`, `.flac` and `.aif(f)` everywhere. The MP3 starts 29 ms later than the WAV (encoder padding). `SONG_DELAY` in `mamd.py` corrects for it on every read; with it, a re-render of W11_D lines up with the original to within 0.1 ms.
+
+**Render times in a cloud session:** a `mamd.py` short takes about 20s; `--sheet` previews take 2s (`mamd`), 25s (`lyric`), 2–3 min (`dance`, `mv`, `winter`). Tested Dec 4, 2026.
 
 ### Commands
 ```
@@ -182,4 +184,4 @@ From "KAIN watch-time ranking: Oct 13 to Nov 30" (Buffer data, Dec 1, 2026).
 - **Buffer** (via its connector) has posts and metrics for TikTok and YouTube from Oct 26. It refreshes about daily.
 - **YouTube watch time** is only in YouTube Studio.
 - Treat results on posts with **under 50 views** as noise.
-- Missing from the repo: the **song MP3**, the old A/B render script, the source footage for the AMV, slideshows and backrooms video, and the artist's other photos.
+- Missing from the repo: the old A/B render script, the source footage for the AMV, slideshows and backrooms video, and the artist's other photos.

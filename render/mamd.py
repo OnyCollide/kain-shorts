@@ -29,6 +29,9 @@ _SONG_CANDIDATES = [
     r"\remember my death\me and my death FINAL BOUNCE.wav",
 ]
 SONG = next((p for p in _SONG_CANDIDATES if p and os.path.exists(p)), _SONG_CANDIDATES[1])
+# The MP3 starts 29 ms later than the WAV (encoder padding; measured against the existing renders).
+# Every read of the song adds this so lyrics and cuts stay on the beat.
+SONG_DELAY = 0.029 if SONG.lower().endswith(".mp3") else 0.0
 COVER = os.path.join(ROOT, "src", "cover.webp")
 
 W, H, UP, FPS, SR = 270, 480, 4, 30, 44100
@@ -245,7 +248,7 @@ def cover():
 
 # ---------------------------------------------------------------- audio
 def load_audio(start, dur):
-    r = subprocess.run([FF, "-v", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}",
+    r = subprocess.run([FF, "-v", "error", "-ss", f"{start + SONG_DELAY:.3f}", "-t", f"{dur:.3f}",
                         "-i", SONG, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                        capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32)
@@ -480,7 +483,7 @@ def render(job_id, sheet_only=False):
     out = os.path.join(ROOT, f"MAMD_{job_id}.mp4")
     cmd = [FF, "-y", "-v", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W * UP}x{H * UP}", "-r", str(FPS), "-i", "-",
-           "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", SONG,
+           "-ss", f"{start + SONG_DELAY:.3f}", "-t", f"{dur:.3f}", "-i", SONG,
            "-af", f"afade=t=in:d=0.04,afade=t=out:st={dur - 0.3:.3f}:d=0.3",
            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",

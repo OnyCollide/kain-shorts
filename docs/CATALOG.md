@@ -38,7 +38,7 @@ The short names in quotes are the keys in `CLIPS` in `render/mv.py`.
 
 | File | What it is |
 |---|---|
-| `audio/me_and_my_death.mp3` | **Not uploaded yet.** The song as a high-bitrate MP3. Every render script needs it (see `SONG` in `render/mamd.py`). The WAV master stays on the artist's PC (`D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\`) and is never committed, because the repo is public |
+| `audio/me_and_my_death.mp3` | The full song, 2:28, MP3 320 kbps, 44.1 kHz stereo, 5.9 MB. Starts 29 ms later than the WAV (corrected by `SONG_DELAY` in `mamd.py`). Every render script needs it (see `SONG` in `render/mamd.py`). The WAV master stays on the artist's PC (`D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\`) and is never committed, because the repo is public |
 
 ## Render previews (`render/sheet_*.png`)
 

@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mamd import (FF, SONG, ROOT, BEAT, LINE, SEC, PRE, FPS, PINK, RED, BEIGE, INK, WHITE,
+from mamd import (FF, SONG, SONG_DELAY, ROOT, BEAT, LINE, SEC, PRE, FPS, PINK, RED, BEIGE, INK, WHITE,
                   Features, BigWord, line_at, glyph, wrap, load_audio)
 
 CLIP = os.path.join(ROOT, "footage", "dance1.mp4")
@@ -268,7 +268,7 @@ def render(name, sheet=False):
         p = subprocess.Popen([
             FF, "-y", "-v", "error",
             "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-            "-ss", f"{START:.3f}", "-t", f"{DUR:.3f}", "-i", SONG,
+            "-ss", f"{START + SONG_DELAY:.3f}", "-t", f"{DUR:.3f}", "-i", SONG,
             "-af", f"afade=t=in:d=0.03,afade=t=out:st={DUR - 0.25:.3f}:d=0.25",
             "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
