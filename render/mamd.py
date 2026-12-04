@@ -20,11 +20,11 @@ import imageio_ffmpeg
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The master bounce: the repo copy in audio/ if it's there, else the original FL Studio path
-# on the artist's PC. Set MAMD_SONG to point anywhere else.
+# The song: the MP3 in audio/ (the repo is public, so the WAV master is never committed),
+# else the original WAV on the artist's PC. Set MAMD_SONG to point anywhere else.
 _SONG_CANDIDATES = [
     os.environ.get("MAMD_SONG", ""),
-    os.path.join(ROOT, "audio", "me and my death FINAL BOUNCE.wav"),
+    os.path.join(ROOT, "audio", "me_and_my_death.mp3"),
     r"D:\FL Studio DATA\FL Studio\Projects\Templates\Beats"
     r"\remember my death\me and my death FINAL BOUNCE.wav",
 ]

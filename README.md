@@ -26,7 +26,7 @@ Direction from the data so far: **real footage and a confessional hook beat lyri
 | `render/` | **Python scripts that make the shorts**, plus `sheet_*.png` preview contact sheets (section 4) |
 | `footage/` | Raw video: `dance1.mp4` (lip-sync performance), `mv1/` (B-roll of KAIN), `winter/` (Mixkit stock scenery) |
 | `src/cover.webp` | The single's cover art. Every script uses it |
-| `audio/` | The song master. **Missing right now; the scripts can't render without it** (section 4) |
+| `audio/` | The song as an MP3 (`me_and_my_death.mp3`). **Missing right now; the scripts can't render without it** (section 4). Never commit the WAV master: the repo is public |
 | `photos/` | New photos from the artist (empty so far) |
 | `posting/` | The posting schedule and the Metricool import builder (section 5) |
 | `docs/CATALOG.md` | Every source file: what's in it, what it's good for, which shorts use it |
@@ -85,12 +85,12 @@ pip install numpy pillow imageio-ffmpeg
 `imageio-ffmpeg` brings its own ffmpeg. Scripts run from the repo root with Python 3.
 
 ### The song file (required)
-Every script reads the master WAV through `SONG` in `render/mamd.py`, which looks in this order:
+Every script reads the song through `SONG` in `render/mamd.py`, which looks in this order:
 1. the `MAMD_SONG` environment variable
-2. `audio/me and my death FINAL BOUNCE.wav` (the repo copy)
-3. `D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\me and my death FINAL BOUNCE.wav` (the artist's PC)
+2. `audio/me_and_my_death.mp3` (the repo copy, a high-bitrate MP3)
+3. `D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\me and my death FINAL BOUNCE.wav` (the WAV master on the artist's PC)
 
-**The WAV isn't in the repo yet**, so cloud sessions can't render until it's added to `audio/` under that exact name.
+**The repo is public** (Buffer pulls videos through jsDelivr, which only works for public repos), so only the MP3 is committed. `.gitignore` blocks `.wav`, `.flac` and `.aif(f)` everywhere. **The MP3 isn't in the repo yet**, so cloud sessions can't render until it's added under that exact name.
 
 ### Commands
 ```
@@ -168,7 +168,8 @@ From "KAIN watch-time ranking: Oct 13 to Nov 30" (Buffer data, Dec 1, 2026).
 
 ## 8. Git notes
 
-- `.gitignore` starts with `*` (ignore everything) and then allows specific paths: root `.mp4` files and docs, `docs/*.md`, `posting/*.py|csv`, `render/*.py|png`, `src/*`, and media under `footage/`, `photos/` and `audio/`. **Anything else is silently skipped.** Add a rule before committing a new kind of file, then check `git status`.
+- `.gitignore` starts with `*` (ignore everything) and then allows specific paths: root `.mp4` files and docs, `docs/*.md`, `posting/*.py|csv`, `render/*.py|png`, `src/*`, and media under `footage/` and `photos/`, and MP3s in `audio/`. Lossless audio (`.wav`, `.flac`, `.aif`) is blocked everywhere because the repo is public. **Anything else is silently skipped.** Add a rule before committing a new kind of file, then check `git status`.
+- **The repo is public** and has to stay that way for Buffer's jsDelivr links. Everything in it can be downloaded by anyone with the link.
 - GitHub rejects files over 100 MB. Keep the whole repo under about 2 GB (it's about 1 GB now).
 - Cloud sessions work on a session branch (`ccr-…`) and push there. Merging to `main` happens when the artist asks.
 - `host-…` branches are video hosting for Buffer (section 5), not work branches.
@@ -181,4 +182,4 @@ From "KAIN watch-time ranking: Oct 13 to Nov 30" (Buffer data, Dec 1, 2026).
 - **Buffer** (via its connector) has posts and metrics for TikTok and YouTube from Oct 26. It refreshes about daily.
 - **YouTube watch time** is only in YouTube Studio.
 - Treat results on posts with **under 50 views** as noise.
-- Missing from the repo: the **song WAV**, the old A/B render script, the source footage for the AMV, slideshows and backrooms video, and the artist's other photos.
+- Missing from the repo: the **song MP3**, the old A/B render script, the source footage for the AMV, slideshows and backrooms video, and the artist's other photos.

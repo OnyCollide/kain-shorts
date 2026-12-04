@@ -27,11 +27,14 @@
 !/photos/**/*.webp
 !/photos/**/*.heic
 !/src/*
-!/audio/*.wav
 !/audio/*.mp3
-!/audio/*.m4a
-!/audio/*.flac
 !**/.gitkeep
 
 # Never commit Python caches
 __pycache__/
+
+# Never commit lossless song masters: the repo is public
+*.wav
+*.flac
+*.aif
+*.aiff

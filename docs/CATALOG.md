@@ -38,7 +38,7 @@ The short names in quotes are the keys in `CLIPS` in `render/mv.py`.
 
 | File | What it is |
 |---|---|
-| `audio/me and my death FINAL BOUNCE.wav` | **Not uploaded yet.** The master bounce of the song. Every render script needs it (see `SONG` in `render/mamd.py`). On the artist's PC it's at `D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\` |
+| `audio/me_and_my_death.mp3` | **Not uploaded yet.** The song as a high-bitrate MP3. Every render script needs it (see `SONG` in `render/mamd.py`). The WAV master stays on the artist's PC (`D:\FL Studio DATA\FL Studio\Projects\Templates\Beats\remember my death\`) and is never committed, because the repo is public |
 
 ## Render previews (`render/sheet_*.png`)
 
