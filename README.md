@@ -4,7 +4,7 @@ Short vertical videos promoting the song **"Me and My Death" by KAIN**, posted t
 
 This README is the main reference, written so a new Claude session (or anyone) can carry on without the earlier chat history. **Read it, then `CLAUDE.md` and the files in `docs/`.**
 
-Two Claude sessions have worked on this. One ran on the artist's PC (folder `E:\Shorts`) and wrote the render scripts and posting plan. One ran in the cloud and wrote the docs and analysis. Their work was combined on Dec 4, 2026.
+Two Claude sessions have worked on this. One ran on the artist's PC (folder `E:\Shorts`) and wrote the render scripts and posting plan. One ran in the cloud and wrote the docs and analysis. Their work was combined on Dec 4, 2026. **The repo is now the only source of truth.** The PC folder is retired: everything needed to render and post is in here, and work happens in cloud sessions.
 
 ---
 
@@ -175,7 +175,7 @@ From "KAIN watch-time ranking: Oct 13 to Nov 30" (Buffer data, Dec 1, 2026).
 - GitHub rejects files over 100 MB. Keep the whole repo under about 2 GB (it's about 1 GB now).
 - Cloud sessions work on a session branch (`ccr-…`) and push there. Merging to `main` happens when the artist asks.
 - `host-…` branches are video hosting for Buffer (section 5), not work branches.
-- On the artist's PC the working copy is `E:\Shorts`, on branch `local-folder`.
+- `local-folder` is the branch the retired PC folder was pushed to. Its contents are already merged; it can be ignored.
 
 ---
 
