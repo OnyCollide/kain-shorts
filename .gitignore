@@ -5,6 +5,9 @@
 !*.mp4
 !.gitignore
 !README.md
+!CLAUDE.md
+!docs/*.md
+!tools/**
 !source/**/*.mp4
 !source/**/*.mov
 !source/**/*.jpg
