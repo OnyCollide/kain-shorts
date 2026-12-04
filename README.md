@@ -84,6 +84,8 @@ pip install numpy pillow imageio-ffmpeg
 ```
 `imageio-ffmpeg` brings its own ffmpeg. Scripts run from the repo root with Python 3.
 
+In the cloud, the **"kain-shorts" environment** runs this install automatically when a session starts, so sessions on that environment can render straight away. Sessions on another environment run the `pip install` line once by hand.
+
 ### The song file (required)
 Every script reads the song through `SONG` in `render/mamd.py`, which looks in this order:
 1. the `MAMD_SONG` environment variable
