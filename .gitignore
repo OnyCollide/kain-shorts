@@ -1,22 +1,37 @@
-# Ignore everything by default
+# Ignore everything by default, then allow what belongs in the repo.
+# A new file type or folder won't be committed until it's allowed here.
 *
-# ...but allow folders, finished shorts, and the source library
 !*/
-!*.mp4
-!.gitignore
-!README.md
-!CLAUDE.md
-!docs/*.md
-!tools/**
-!source/**/*.mp4
-!source/**/*.mov
-!source/**/*.jpg
-!source/**/*.jpeg
-!source/**/*.png
-!source/**/*.webp
-!source/**/*.gif
-!source/**/*.wav
-!source/**/*.mp3
-!source/**/*.m4a
-!source/**/*.md
-!source/**/.gitkeep
+
+# Finished shorts and top-level docs
+!/*.mp4
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+
+# Docs and posting tools
+!/docs/*.md
+!/posting/*.py
+!/posting/*.csv
+
+# Render scripts and their preview sheets
+!/render/*.py
+!/render/*.png
+
+# Source material
+!/footage/**/*.mp4
+!/footage/**/*.mov
+!/photos/**/*.jpg
+!/photos/**/*.jpeg
+!/photos/**/*.png
+!/photos/**/*.webp
+!/photos/**/*.heic
+!/src/*
+!/audio/*.wav
+!/audio/*.mp3
+!/audio/*.m4a
+!/audio/*.flac
+!**/.gitkeep
+
+# Never commit Python caches
+__pycache__/
