@@ -18,7 +18,23 @@ The short names in quotes are the keys in `CLIPS` in `render/mv.py`.
 
 ## Dec 4 shoot (`footage/dec4/`)
 
-17 phone clips recorded Dec 4, 2026. Shot vertically (stored landscape with a rotation flag; ffmpeg rotates them automatically). Same outfit throughout: black Reebok tee, glasses. **Whether the song is audible in the performance clips hasn't been confirmed.** Automatic syncing against the song found no reliable match except possibly `perf_chair_02` (at about the first chorus, song time 15.0s). Ask the artist which song part each performance was rapped to before syncing lyrics.
+17 phone clips recorded Dec 4, 2026. Shot vertically (stored landscape with a rotation flag; ffmpeg rotates them automatically). Same outfit throughout: black Reebok tee, glasses.
+
+**Song and sync (confirmed by the artist):** every performance clip is KAIN rapping **the chorus**. The song was playing out loud only in `perf_chair_01` and `perf_chair_02`, and in `perf_chair_01` it only comes in during the last second or so. Everything else is a cappella.
+
+**Sync map** (worked out Dec 5, 2026; see below for method). "Line starts" are clip times where each chorus line begins, in order: 1 "girl im fine alone…", 2 "you dont know bout me…", 3 "all these hoes…", 4 "youll find out where im going…", then the chorus repeats. "Tempo" is how fast KAIN raps relative to the song (1.00 = exactly 130 BPM).
+
+| Clip | Confidence | Line starts (clip time) | Tempo |
+|---|---|---|---|
+| `perf_chair_02` | **Exact** (song audible) | song time = clip time **+ 15.00s**, so lines at 3.46, 7.15, 10.84s, then verse 1a at 14.54s | 1.00 |
+| `perf_car_01` | Good | 0.54, 4.32, 8.11, 11.89 (chorus again at 15.68) | 1.025 |
+| `perf_lights_01` | Good | 4.94, 8.56, 12.18, 15.79 (19.41 = chorus again; silent before 4.9s) | 0.98 |
+| `perf_lights_02` | Good | 0.54, 4.16, 7.78, 11.40 | 0.98 |
+| `perf_outside_dusk` | Fair | 1.64, 5.07, 8.51, 11.94, 15.38 | 0.93 (raps fast) |
+| `perf_night_hoodie` | Weak (very quiet delivery) | ~0.26, 4.03, 7.79 | ~1.02 |
+| `perf_chair_01`, `perf_car_02` | None | too short or no clear rapping; use as B-roll | n/a |
+
+How it was found: the song is too quiet on the phone mic to match directly (only `perf_chair_02` matched, at 15.00s in every window). For the a cappella clips, a line grid (one line = 3.69s at 130 BPM, tempo allowed ±8%) was fitted to the pauses in KAIN's voice. Tested on `perf_chair_02`, it put the lines within 0.1s of the true sync. That's fine for cuts of 1–2 beats, but **each shot should be re-anchored to its own line start** rather than letting a whole clip run, because a cappella timing drifts. It's assumed that the first rapped line is chorus line 1. Check the first render by eye.
 
 **Performance (KAIN rapping or lip-syncing to camera)**
 
