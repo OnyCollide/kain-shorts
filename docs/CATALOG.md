@@ -16,6 +16,39 @@ One row per source file: what's in it and what it's good for. **Add a row whenev
 
 The short names in quotes are the keys in `CLIPS` in `render/mv.py`.
 
+## Dec 4 shoot (`footage/dec4/`)
+
+17 phone clips recorded Dec 4, 2026. Shot vertically (stored landscape with a rotation flag; ffmpeg rotates them automatically). Same outfit throughout: black Reebok tee, glasses. **Whether the song is audible in the performance clips hasn't been confirmed.** Automatic syncing against the song found no reliable match except possibly `perf_chair_02` (at about the first chorus, song time 15.0s). Ask the artist which song part each performance was rapped to before syncing lyrics.
+
+**Performance (KAIN rapping or lip-syncing to camera)**
+
+| File | Length | fps | What's in it |
+|---|---|---|---|
+| `perf_chair_01.mp4` | 8.1s | 30 | Bedroom, gaming chair, white door behind. Looks off, then down, then leans into a close-up |
+| `perf_chair_02.mp4` | 18.1s | **49** (smooth slow-mo) | Same room. Animated rapping with hand gestures, leans in and tilts head |
+| `perf_car_01.mp4` | 17.2s | 30 | In the car at dusk, phone on the dash. Rapping, hand to face |
+| `perf_car_02.mp4` | 3.3s | 30 | Car, seatbelt on, head tipped back against the seat, low angle |
+| `perf_outside_dusk.mp4` | 19.5s | ~26, variable | Handheld, moving, outside at dusk then indoors. Restless and energetic |
+| `perf_lights_01.mp4` | 20.4s | 30 | Room with **coloured string lights** and a drop ceiling. Hand on chin, tapping temple, very expressive |
+| `perf_lights_02.mp4` | 18.3s | 30 | Same room, close and moving, pointing at himself and the camera, ends in a wide shot |
+| `perf_night_hoodie.mp4` | 10.7s | ~25, variable | Outside at night in a dark graphic hoodie, lit by a porch light. Moody |
+
+**B-roll**
+
+| File | Length | fps | What's in it |
+|---|---|---|---|
+| `broll_wet_lot.mp4` | 4.8s | 30 | Wet gravel lot, puddles, overcast; a car passes in the background |
+| `broll_lot_tower.mp4` | 3.7s | 30 | Empty lot, radio tower and a low building under a grey sky |
+| `broll_streetlight_01.mp4` | 1.7s | 25 | Streetlight switching on at dusk; a business sign is readable |
+| `broll_streetlight_02.mp4` | 3.0s | 25 | Lamp post, railroad crossing sign, bare trees; ends on a car blurring past |
+| `broll_lamp.mp4` | 3.0s | 30 | Warm floor lamp indoors, static. Good for "middle of the night" |
+| `broll_walking_feet.mp4` | 4.1s | ~26, variable | POV walking on gravel at night, white sneakers |
+| `broll_street_night_01.mp4` | 7.7s | 30 | Blue hour, a lit building across a wet road |
+| `broll_street_night_02.mp4` | 4.7s | 25 | Main street at night, wet sidewalk, pink lamp, old brick building |
+| `broll_street_night_03.mp4` | 4.5s | 25 | Storefronts and a stop sign at night, wet road |
+
+Good lyric matches: night street and lamp shots for the hook ("looking at the sky", "middle of the night"); car shots for verse 1b ("50 hour weeks") or the hook "for the drive home"; string-lights room performances for the chorus.
+
 ## Winter scenery (`footage/winter/`)
 
 28 free **Mixkit** stock clips (no people), 16:9, cropped to vertical by `render/winter.py`. File names are Mixkit IDs.
