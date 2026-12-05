@@ -14,15 +14,17 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mamd import (FF, SONG, SONG_DELAY, ROOT, BEAT, LINE, SEC, PRE, FPS, PINK, RED, BEIGE, INK, WHITE,
+from mamd import (FF, SONG, SONG_DELAY, ROOT, BEAT, LINE, SEC, PRE, FPS, PINK, RED, BEIGE, INK, WHITE, at,
                   Features, BigWord, line_at, glyph, wrap, load_audio)
 
 CLIP = os.path.join(ROOT, "footage", "dance1.mp4")
 OFFSET = 11.168          # song time at clip time 0 (found by audio sync)
-START = SEC - PRE        # first chorus downbeat
-DUR = 4 * LINE           # whole chorus
+START = SEC - PRE        # first chorus downbeat (a variant can set start=at(4) or at(8) for the other choruses)
+DUR = 4 * LINE           # whole chorus (a variant can set lines=2 for a 7.4s loop)
+START0, DUR0 = START, DUR
 W, H = 1080, 1920
 FACE = (0.52, 0.36)      # zoom anchor, roughly where the face sits
+FACE0 = FACE
 HOOK_SECS = 5.0
 
 # ---------------------------------------------------------------- helpers
@@ -144,6 +146,40 @@ VARIANTS = {
                      "car_01", "lights_01", "dusk", "chair_02",          # line 2: you dont know bout me
                      "lights_02", "chair_02", "lights_01", "car_01",     # line 3: all these hoes
                      "dusk", "lights_02", "chair_02", "lights_01"]),     # line 4: youll find out
+    # 8: chorus 2, cinematic - letterbox + pink light leaks over the Dec 4 lip-sync
+    "8": dict(seed=88, start=at(4), hook=["I ALMOST DIDN'T", "POST THIS ONE"], clips="DEC4",
+              flair=("letterbox", "leak"), looks=["warm", "warm", "duo", "warm", "warm", "pix"],
+              ramp_skip=0.0, glitch=0.6, grain=9,
+              order=["car_01", "lights_02", "chair_02", "lights_01",
+                     "dusk", "chair_02", "lights_02", "car_01",
+                     "lights_01", "dusk", "car_01", "chair_02",
+                     "lights_02", "lights_01", "car_01", "chair_02"]),
+    # 9: final chorus, arcade HUD + combo counter
+    "9": dict(seed=99, start=at(8), hook=["SEND THIS TO WHOEVER'S", "LIVING IN YOUR HEAD"], clips="DEC4",
+              flair=("hud",), looks=["pix", "warm", "pix", "duo", "warm", "pix", "hard", "pix"],
+              word_colors=[WHITE, BEIGE, PINK],
+              order=["lights_02", "lights_01", "car_01", "chair_02",
+                     "lights_01", "car_01", "chair_02", "dusk",
+                     "car_01", "lights_02", "chair_02", "lights_01",
+                     "chair_02", "car_01", "lights_01", "lights_02"]),
+    # 10: chorus 1, mirror splits + tilts + zoom blur
+    "10": dict(seed=110, hook=["POV: YOU MADE A SONG", "ABOUT YOUR OWN DEATH"], clips="DEC4",
+               flair=("mirror", "zoomblur"), word_colors=[PINK, WHITE, BEIGE], glitch=1.2,
+               order=["car_01", "lights_01", "chair_02", "lights_02",
+                      "lights_02", "chair_02", "car_01", "lights_01",
+                      "chair_02", "lights_01", "dusk", "lights_02",
+                      "car_01", "chair_02", "lights_02", "car_01"]),
+    # 11: 7.4s loop - chorus 2, lines 1-2, double-time cuts and offbeat strobes
+    "11": dict(seed=111, start=at(4), lines=2, hook=["DOES THIS SOUND LIKE A HIT", "OR SHOULD I QUIT?"],
+               clips="DEC4", flair=("strobe",), cuts_per_beat=2, ramp_skip=0.6, mid_stutter=(3, 6), grain=7,
+               order=["lights_01", "car_01", "lights_02", "chair_02",
+                      "car_01", "lights_01", "chair_02", "lights_02"]),
+    # 12: 7.4s loop - chorus 1, lines 1-2, all red, heavy glitch, rolling VHS band
+    "12": dict(seed=112, lines=2, hook=["POSTING THIS BEFORE I", "TALK MYSELF OUT OF IT"], clips="DEC4",
+               flair=("vhs",), looks=["duo", "hard", "duo", "duo", "hard", "duo"], glitch=1.9, pop=WHITE,
+               word_colors=[BEIGE, WHITE], glow=RED,
+               order=["car_01", "lights_02", "chair_02", "lights_01",
+                      "lights_02", "car_01", "lights_01", "chair_02"]),
 }
 
 # ---------------------------------------------------------------- multi-clip sources
@@ -154,7 +190,9 @@ VARIANTS = {
 DEC4_DIR = os.path.join(ROOT, "footage", "dec4")
 SOURCES = {
     "DEC4": {
-        "chair_02":  ("perf_chair_02.mp4",     (0.50, 0.42), ("song", 15.00)),
+        # chair_02 had the song audible: clip time = song time - 15.00 on chorus 1, written as line starts so it
+        # works on every chorus (the first 0.38s of line 1 is before the clip starts, so never open on it).
+        "chair_02":  ("perf_chair_02.mp4",     (0.50, 0.42), ("lines", [-0.381, 3.312, 7.004, 10.696], 1.0)),
         "car_01":    ("perf_car_01.mp4",       (0.50, 0.30), ("lines", [0.54, 4.32, 8.11, 11.89], 1.025)),
         "lights_01": ("perf_lights_01.mp4",    (0.48, 0.30), ("lines", [4.94, 8.56, 12.18, 15.79], 0.98)),
         "lights_02": ("perf_lights_02.mp4",    (0.50, 0.32), ("lines", [0.54, 4.16, 7.78, 11.40], 0.98)),
@@ -315,8 +353,11 @@ def tilt(img, deg):
 
 # ---------------------------------------------------------------- render
 def render(name, sheet=False):
+    global START, DUR, FACE
     V.clear()
     V.update(BASE, **VARIANTS[name])
+    START = V.get("start", START0)
+    DUR = V.get("lines", 4) * LINE
     out = os.path.join(ROOT, f"MAMD_DANCE{name}.mp4")
     n = int(round(DUR * FPS))
     f = Features(load_audio(START, DUR + 0.2), n)
@@ -329,8 +370,7 @@ def render(name, sheet=False):
     beat_len = BEAT * FPS
     combo = 0
 
-    global FACE
-    face0 = FACE
+    face0 = FACE0
     multi = MultiFrames(SOURCES[V["clips"]], V["order"]) if V.get("clips") else None
     frames = multi or Frames()
     prev = None

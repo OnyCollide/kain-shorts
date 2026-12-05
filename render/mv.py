@@ -30,6 +30,21 @@ CLIPS = {
     "couch":  ("VID_20261103_195214135.mp4",   32.98, 12.93, (0.50, 0.38)),  # remote on the couch
     "cat":    ("VID_20261103_195634761.mp4",   32.96, 8.32, (0.55, 0.55)),  # lying with the cat
 }
+# Dec 4 shoot (footage/dec4). Paths with a "/" are relative to footage/. fps for the variable-rate
+# clips is their measured average. None of these show KAIN rapping, so they're safe over any section.
+CLIPS.update({
+    "lamp":    ("dec4/broll_lamp.mp4",             30.0, 3.02, (0.50, 0.40)),  # warm floor lamp indoors
+    "street1": ("dec4/broll_street_night_01.mp4",  30.0, 7.74, (0.50, 0.50)),  # blue hour, lit building, wet road
+    "street2": ("dec4/broll_street_night_02.mp4",  25.0, 4.72, (0.50, 0.55)),  # main street, pink lamp, wet sidewalk
+    "light1":  ("dec4/broll_streetlight_01.mp4",   25.0, 1.68, (0.58, 0.22)),  # streetlight; anchor keeps the shop sign out
+    "light2":  ("dec4/broll_streetlight_02.mp4",   25.0, 3.04, (0.50, 0.35)),  # lamp post, rail crossing, car blur at end
+    "feet":    ("dec4/broll_walking_feet.mp4",     25.6, 4.10, (0.50, 0.60)),  # POV walking on gravel at night
+    "lot":     ("dec4/broll_wet_lot.mp4",          30.0, 4.78, (0.50, 0.50)),  # wet gravel lot, puddles
+    "tower":   ("dec4/broll_lot_tower.mp4",        30.0, 3.70, (0.50, 0.45)),  # radio tower, grey sky
+    "carhead": ("dec4/perf_car_02.mp4",            30.0, 3.34, (0.50, 0.35)),  # car, seatbelt, head back
+    "chair1":  ("dec4/perf_chair_01.mp4",          30.0, 6.30, (0.50, 0.35)),  # bedroom chair, looking around (first 6.3s)
+    "hoodie":  ("dec4/perf_night_hoodie.mp4",      25.1, 10.67, (0.50, 0.30)),  # night, hoodie, porch light, moody
+})
 PEN = (0.45, 0.80)  # punch-in anchor on the notebook instead of the face
 
 # shots: (beats, clip, in point s, speed, punch-in scale, look, ramp "out"=fast->slow / "in"=slow->fast),
@@ -162,6 +177,87 @@ JOBS["SC2"] = dict(JOBS["MV2"], start=at(8), seed=802, hook=None, pop=PINK, leak
                           for b, c, t, s, z, l, r in JOBS["MV2"]["shots"]])           # cut B: last chorus
 JOBS["DRIVE"] = dict(JOBS["MV5"], seed=515, hook=["FOR THE DRIVE HOME"])           # underwater intro
 
+# ---- Dec 6-12 batch: Dec 4 B-roll (+ the Nov 3 clips), over sections other than the chorus
+JOBS.update({
+    # hook section at night: sky / depressed / alone / middle of the night
+    "MV6": dict(start=at(5), lines=4, seed=606, hook=["STARTING TO FEEL DEPRESSED", "GUESS ITS THAT TIME OF YEAR"],
+                flash=(4, 8, 12), mids=(6, 14, 22, 27), shots=[
+        (2, "light2", 0.2, 0.9, 1.10, "warm", "out"),   # looking at the sky: lamp post against the sky
+        (2, "tower", 0.5, 0.9, 1.25, "rose", "out"),
+        (2, "light1", 0.0, 0.8, 1.30, "warm", "out"),   # streetlight comes on
+        (2, "street1", 1.0, 0.9, 1.15, "duo", "out"),
+        (2, "hoodie", 1.0, 0.8, 1.20, "rose", "out"),   # depressed
+        (2, "lot", 0.5, 0.9, 1.30, "warm", "out"),      # wet ground
+        (2, "feet", 0.5, 1.0, 1.20, "duo", "out"),      # walking alone
+        (2, "street2", 0.5, 0.9, 1.25, "warm", "out"),  # time of year
+        (2, "chair1", 0.5, 0.9, 1.15, "rose", "out"),   # still feel alone
+        (2, "chair1", 3.0, 0.9, 1.45, "warm", "in"),
+        (2, "cat", 4.4, 0.9, 1.20, "rose", "out"),      # lying alone
+        (2, "hoodie", 5.0, 0.8, 1.35, "duo", "out"),
+        (2, "lamp", 0.2, 0.8, 1.10, "warm", "out"),     # middle of the night
+        (1, "street2", 2.6, 1.0, 1.60, "pix", "in"),
+        (1, "street1", 4.5, 1.0, 1.40, "duo", "out"),
+        (2, "carhead", 0.5, 0.8, 1.20, "rose", "out"),  # head back: you dont care
+        (2, "lamp", 1.5, 0.8, 1.40, "warm", "out"),     # -> loops into the start
+    ]),
+    # verse 1b: locked in making beats / famous, food / starving, 50 hour weeks / enough from me
+    "MV7": dict(start=at(3), lines=4, seed=707, hook=["I DON'T TEXT BACK I JUST", "WRITE SONGS ABOUT IT"],
+                anchors={0: PEN, 1: PEN, 4: PEN, 19: PEN}, flash=(5, 9, 13), mids=(6, 14, 22, 27),
+                pop=RED, leak=(70, 22, 8), shots=[
+        (2, "write", 0.5, 1.2, 1.10, "noir", "out"),    # locked in
+        (1, "write", 3.0, 1.0, 1.80, "warm", "in"),     # pen
+        (1, "chair1", 1.0, 1.0, 1.30, "noir", "out"),
+        (2, "write", 7.0, 0.9, 1.25, "noir", "out"),
+        (2, "lamp", 0.5, 0.8, 1.30, "warm", "out"),     # late night
+        (2, "couch", 1.5, 1.3, 1.15, "noir", "out"),    # get famous
+        (2, "fridge", 0.0, 1.0, 1.20, "warm", "out"),   # food to eat
+        (2, "street1", 1.5, 0.9, 1.20, "noir", "out"),
+        (2, "lot", 1.5, 0.9, 1.30, "duo", "out"),
+        (2, "carhead", 0.2, 0.8, 1.15, "noir", "out"),  # 50 hour weeks: wiped out in the car
+        (2, "feet", 1.0, 1.0, 1.20, "warm", "out"),     # walking in from work
+        (2, "tower", 1.0, 0.9, 1.20, "noir", "out"),
+        (2, "light2", 0.8, 0.9, 1.30, "duo", "out"),
+        (2, "chair1", 3.5, 0.9, 1.20, "noir", "out"),   # you know how it is
+        (2, "lamp", 1.2, 0.8, 1.45, "warm", "out"),
+        (2, "hoodie", 2.5, 0.8, 1.25, "noir", "out"),   # thats enough from me
+        (2, "write", 0.0, 1.0, 1.10, "warm", "out"),    # back to the notebook -> loops
+    ]),
+    # verse 2, first 3 lines: back by my lonely / dont get to know me / cant get you out my head
+    "MV8": dict(start=at(6), lines=3, seed=808, hook=["THIS ONE'S FOR", "THE LONELY ONES"],
+                flash=(4, 8), mids=(6, 14, 21), shots=[
+        (3, "hoodie", 0.5, 0.8, 1.10, "rose", "out"),   # back by my lonely
+        (1, "lamp", 0.8, 1.0, 1.50, "warm", "in"),
+        (2, "chair1", 2.0, 0.9, 1.20, "rose", "out"),
+        (2, "street2", 1.2, 0.9, 1.30, "warm", "out"),
+        (2, "cat", 0.0, 0.8, 1.15, "rose", "out"),      # sorry baby
+        (2, "carhead", 1.0, 0.8, 1.30, "warm", "out"),
+        (2, "feet", 2.0, 1.0, 1.25, "duo", "out"),
+        (2, "light2", 1.5, 0.9, 1.35, "rose", "out"),
+        (2, "fridge", 1.5, 0.8, 1.20, "rose", "out"),   # cant get you out my head
+        (2, "hoodie", 6.0, 0.8, 1.40, "duo", "out"),
+        (2, "street1", 3.0, 0.9, 1.20, "warm", "out"),
+        (2, "lamp", 1.8, 0.8, 1.10, "rose", "out"),     # -> loops into the start
+    ]),
+    # verse 3, lines 3-4, into the chorus: prolly shouldnt post / gotta get it out my head / girl im fine alone
+    "MV9": dict(start=at(7, 2), lines=3, seed=909, hook=["PROLLY SHOULDNT", "POST THIS"],
+                anchors={1: PEN}, flash=(5, 9), mids=(6, 14, 21), flair=("strobe",), shots=[
+        (2, "chair1", 0.3, 1.0, 1.15, "warm", "out"),   # prolly shouldnt post
+        (1, "write", 2.0, 1.0, 1.70, "duo", "in"),
+        (1, "palm", 0.5, 1.0, 1.40, "warm", "out"),
+        (2, "palm", 1.8, 0.9, 1.20, "rose", "out"),
+        (2, "carhead", 0.8, 0.9, 1.30, "warm", "out"),
+        (2, "wall", 1.0, 1.0, 1.30, "warm", "out"),     # gotta get it out my head: head back
+        (2, "fridge", 1.5, 0.7, 1.25, "rose", "out"),
+        (1, "couch", 9.4, 1.0, 1.50, "pix", "in"),
+        (1, "feet", 1.5, 1.0, 1.30, "duo", "out"),
+        (2, "lot", 2.0, 0.9, 1.20, "warm", "out"),
+        (2, "lamp", 0.5, 0.8, 1.20, "warm", "out"),     # girl im fine alone
+        (2, "street2", 2.0, 0.9, 1.30, "duo", "out"),
+        (2, "hoodie", 7.0, 0.8, 1.25, "rose", "out"),
+        (2, "chair1", 4.5, 0.9, 1.40, "warm", "out"),   # -> loops into the start
+    ]),
+})
+
 J = {}  # settings of the job being rendered (DEFAULTS + its JOBS entry)
 for _id, _j in JOBS.items():
     assert sum(s[0] for s in _j["shots"]) == 8 * _j["lines"] * (2 if _j["start"] == 0.0 else 1), _id
@@ -172,7 +268,7 @@ def load_shot(clip, t_in, span):
     fn, fps, dur, _ = CLIPS[clip]
     t_in = max(0.0, min(t_in, dur - span - 0.1))
     cmd = [FF, "-v", "error", "-ss", f"{t_in:.3f}", "-t", f"{span + 0.15:.3f}",
-           "-i", os.path.join(DIR, fn),
+           "-i", os.path.join(ROOT, "footage", fn) if "/" in fn else os.path.join(DIR, fn),
            "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},format=rgb24",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     raw = subprocess.run(cmd, stdout=subprocess.PIPE, check=True).stdout
