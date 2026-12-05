@@ -32,3 +32,14 @@ Video URLs: `https://cdn.jsdelivr.net/gh/OnyCollide/kain-shorts@<commit>/<file>`
 | 7c42f32f090405e87ba15aac8f52ed63301b69ce | MAMD_WIN4/5.mp4 |
 | 5526339304ee5499608f4b7dd6d41de55460f82e | MAMD_W16_FL, MAMD_W19_FS |
 | 6a2d54b78eda69b53f50c1273d5610a5b3b742aa | MAMD_W18_FL, MAMD_W20_FS, MAMD_W17_FS |
+
+## Dec 6–12 batch hosting (added Dec 5, 2026)
+
+jsDelivr won't serve files from `main` (the repo is too big for it), so each batch goes on small orphan `host-…` branches:
+
+| Branch | Commit | Files |
+|---|---|---|
+| `host-20261205a` | `4107327afc2a054d2ae008767953ac7c1047cbf2` | MAMD_DANCE7, MAMD_MV6 |
+| `host-20261205b` | `39b29590c590adca0dc3f5df5d9ec921019f746d` | MAMD_DANCE8, MAMD_MV8, MAMD_DANCE11 |
+| `host-20261205c` | `9e8220e8cf5e8b60ecb8c54a6b435dfada83615c` | MAMD_DANCE10, MAMD_MV7 |
+| `host-20261205d` | `349e9b8c30eee71bea02e7765b5b5278b30e000c` | MAMD_DANCE9, MAMD_MV9, MAMD_DANCE12 |

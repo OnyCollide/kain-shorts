@@ -129,7 +129,7 @@ Each script has a `JOBS` (or `VARIANTS`) dictionary at the top. **Add an entry i
 ## 5. Posting
 
 - **Buffer** (free plan) posts to TikTok and YouTube. Limits: **10 scheduled posts per channel**, and **2 YouTube posts per 24h**.
-- Buffer needs a public link to each video. The PC session pushed batches of finished shorts to throwaway **`host-…` branches** on GitHub and gave Buffer **jsDelivr** links:
+- Buffer needs a public link to each video. **jsDelivr will not serve from `main`** (the repo is over its size limit), so keep each host branch to about 2–3 videos (under ~40 MB). The PC session pushed batches of finished shorts to throwaway **`host-…` branches** on GitHub and gave Buffer **jsDelivr** links:
   `https://cdn.jsdelivr.net/gh/OnyCollide/kain-shorts@<commit>/<file>`
   `docs/matching_week_todo.md` says which commit holds which file. Don't delete those branches while posts that use them are still queued.
 - `posting/schedule.csv` lists all planned posts: file, date, time (Central), YouTube title and description, TikTok caption, and the status on each platform.
