@@ -132,6 +132,7 @@ Each script has a `JOBS` (or `VARIANTS`) dictionary at the top. **Add an entry i
 - Buffer needs a public link to each video. **jsDelivr will not serve from `main`** (the repo is over its size limit), so keep each host branch to about 2–3 videos (under ~40 MB). The PC session pushed batches of finished shorts to throwaway **`host-…` branches** on GitHub and gave Buffer **jsDelivr** links:
   `https://cdn.jsdelivr.net/gh/OnyCollide/kain-shorts@<commit>/<file>`
   `docs/matching_week_todo.md` says which commit holds which file. Don't delete those branches while posts that use them are still queued.
+- **KAIN normally doesn't post on Saturday or Sunday.** Schedule new posts Monday–Friday.
 - `posting/schedule.csv` lists all planned posts: file, date, time (Central), YouTube title and description, TikTok caption, and the status on each platform.
 - `posting/build_metricool.py` turns that schedule into `posting/metricool_import.csv` for bulk import into **Metricool** (an alternative scheduler). It needs public video links in `posting/links.csv`. Run it with `python posting/build_metricool.py`.
 - Captions follow `<hook or lyric> | Me and My Death - KAIN` plus hashtags `#newmusic #originalsong #indieartist #flstudio #musicproducer #lyrics #8bit #fyp`. YouTube titles end in `#Shorts`.
