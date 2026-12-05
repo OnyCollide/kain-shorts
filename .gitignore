@@ -8,6 +8,7 @@
 !/.gitignore
 !/README.md
 !/CLAUDE.md
+!/.claude/settings.json
 
 # Docs and posting tools
 !/docs/*.md
