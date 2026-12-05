@@ -53,7 +53,7 @@ Chorus line 3 is "**all** these hoes are all praying on my death". Older renders
 | W18 FS/FL | Chorus from line 2 (`at(1,1)`) | 7.4 / 14.8s |
 | W19 FS/FL | Verse 1b (`at(3)`) | 7.4 / 14.8s |
 | W20 FS/FL | Hook (`at(5)`) | 7.4 / 14.8s |
-| DANCE1–6 | Chorus 1 (lip-sync) | 14.8s |
+| DANCE1–7 | Chorus 1 (lip-sync) | 14.8s |
 | MV1, WIN1 | Hook | 14.8s |
 | MV2, WIN2 | Verse 1b | 14.8s |
 | MV3, WIN4 | Verse 2, lines 1–3 | 11.1s |
