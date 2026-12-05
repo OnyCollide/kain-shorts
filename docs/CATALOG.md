@@ -34,7 +34,7 @@ The short names in quotes are the keys in `CLIPS` in `render/mv.py`.
 | `perf_night_hoodie` | Weak (very quiet delivery) | ~0.26, 4.03, 7.79 | ~1.02 |
 | `perf_chair_01`, `perf_car_02` | None | too short or no clear rapping; use as B-roll | n/a |
 
-**Used in:** DANCE7 (`perf_chair_02`, `perf_car_01`, `perf_lights_01`, `perf_lights_02`, `perf_outside_dusk`). The artist approved its lip-sync on Dec 5, 2026, so these line starts are good enough as they are.
+**Used in:** DANCE7–12 (`perf_chair_02`, `perf_car_01`, `perf_lights_01`, `perf_lights_02`, `perf_outside_dusk`; the `DEC4` source set in `dance.py`). The B-roll and the non-synced performance clips (`perf_chair_01`, `perf_car_02`, `perf_night_hoodie`) are in MV6–9 (`CLIPS` in `mv.py`). `broll_street_night_03` is unused because of its readable storefronts, and `broll_streetlight_01` is cropped above the business sign. The artist approved its lip-sync on Dec 5, 2026, so these line starts are good enough as they are.
 
 How it was found: the song is too quiet on the phone mic to match directly (only `perf_chair_02` matched, at 15.00s in every window). For the a cappella clips, a line grid (one line = 3.69s at 130 BPM, tempo allowed ±8%) was fitted to the pauses in KAIN's voice. Tested on `perf_chair_02`, it put the lines within 0.1s of the true sync. That's fine for cuts of 1–2 beats, but **each shot should be re-anchored to its own line start** rather than letting a whole clip run, because a cappella timing drifts. It's assumed that the first rapped line is chorus line 1. Check the first render by eye.
 
