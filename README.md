@@ -68,6 +68,7 @@ W1–W20 are posting slots. Each slot was rendered in **two styles with identica
 | Files | What | Script |
 |---|---|---|
 | `MAMD_DANCE1`–`6` | **KAIN lip-syncing the chorus** (`footage/dance1.mp4`), cut on every beat, big-word lyrics, a hook caption for the first 5s. Each variant has its own look and hook: 1 "approved edit" ("i almost didn't post this one"), 2 **Arcade** HUD + combo counter ("send this to whoever's living in your head"), 3 **Bloodline** all red + VHS ("wrote this after a 50 hour work week"), 4 **Strobe** double-time cuts ("does this sound like a hit or should i quit?"), 5 **Film** letterbox + pink light leaks ("i almost didn't post this one"), 6 **Mirror** splits + tilts ("pov: you made a song about your own death") | `dance.py` |
+| `MAMD_DANCE7` | **Draft, awaiting the artist's lip-sync check.** Multi-location lip-sync of chorus 1 from the Dec 4 shoot: cuts every 2 beats between the string-lights room, car, bedroom chair and outside at dusk. Each shot is re-anchored to the chorus line it falls in, using the sync map in `docs/CATALOG.md`. Hook "wrote this after a 50 hour work week" | `dance.py` (`clips="DEC4"`) |
 | `MAMD_MV1`–`5` | **Music video**: B-roll of KAIN (`footage/mv1/`, the red room, notebook, fridge, couch, cat) cut to the beat, one shot group per lyric line, chosen to match the meaning. Speed ramps, stutters, cover-art flashes. MV1 hook section, MV2 verse 1b (noir), MV3 verse 2 (rose, slow), MV4 chorus (fast, strobes), MV5 underwater intro | `mv.py` |
 | `MAMD_SC1`, `SC2` | Alternate cuts of MV1/MV2 shots on the 2nd and final chorus, no hook caption | `mv.py` |
 | `MAMD_DRIVE` | MV5 re-cut with hook "for the drive home" | `mv.py` |
@@ -114,6 +115,7 @@ Each script has a `JOBS` (or `VARIANTS`) dictionary at the top. **Add an entry i
 - Set a `hook`: the caption shown for the first few seconds.
 - For `mv.py`, list shots as `(beats, clip, in point, speed, punch-in, look, ramp)`; the beats per line must add up to 8.
 - For `winter.py`, list shots as `(clip, start, beats, pan from, pan to)`; there's an assert that checks the beat total.
+- **Multi-clip lip-sync** (`dance.py`): add the clips to `SOURCES` with a face anchor and a sync (`("song", d)` if the song is audible, or `("lines", starts, tempo)` for a cappella takes), then give a variant `clips=` and an `order` of 16 clip keys (one per 2 beats). See variant 7.
 - For new footage, add the file to `footage/`, give it a key in the script's `CLIPS`, and note the fps and a punch-in anchor (where the face is).
 - Render a `--sheet` first, look at it, then render the video.
 

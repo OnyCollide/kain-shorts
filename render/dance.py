@@ -138,7 +138,30 @@ VARIANTS = {
     # 6: mirror splits, tilted frames, zoom blur on the kick
     "6": dict(seed=66, hook=["POV: YOU MADE A SONG", "ABOUT YOUR OWN DEATH"], flair=("mirror", "zoomblur"),
               word_colors=[PINK, WHITE, BEIGE], glitch=1.2),
+    # 7: Dec 4 shoot - cuts between locations every 2 beats, each shot lip-synced to its own chorus line
+    "7": dict(seed=77, hook=["WROTE THIS AFTER A", "50 HOUR WORK WEEK"], clips="DEC4",
+              order=["lights_01", "car_01", "lights_02", "chair_02",    # line 1: girl im fine alone
+                     "car_01", "lights_01", "dusk", "chair_02",          # line 2: you dont know bout me
+                     "lights_02", "chair_02", "lights_01", "car_01",     # line 3: all these hoes
+                     "dusk", "lights_02", "chair_02", "lights_01"]),     # line 4: youll find out
 }
+
+# ---------------------------------------------------------------- multi-clip sources
+# Each clip: file, face anchor, and how song time maps to clip time.
+#   sync=("song", d):          clip time = song time - d (song audible in the clip)
+#   sync=("lines", starts, s): a cappella chorus; clip time = starts[L] + s * (time since chorus line L began)
+# Line starts were fitted to the pauses between rapped lines (see docs/CATALOG.md, "Dec 4 shoot").
+DEC4_DIR = os.path.join(ROOT, "footage", "dec4")
+SOURCES = {
+    "DEC4": {
+        "chair_02":  ("perf_chair_02.mp4",     (0.50, 0.42), ("song", 15.00)),
+        "car_01":    ("perf_car_01.mp4",       (0.50, 0.30), ("lines", [0.54, 4.32, 8.11, 11.89], 1.025)),
+        "lights_01": ("perf_lights_01.mp4",    (0.48, 0.30), ("lines", [4.94, 8.56, 12.18, 15.79], 0.98)),
+        "lights_02": ("perf_lights_02.mp4",    (0.50, 0.32), ("lines", [0.54, 4.16, 7.78, 11.40], 0.98)),
+        "dusk":      ("perf_outside_dusk.mp4", (0.50, 0.35), ("lines", [1.64, 5.07, 8.51, 11.94], 0.93)),
+    },
+}
+SEG_BEATS = 2   # beats per clip in a multi-clip edit
 V = dict(BASE)
 
 
@@ -231,6 +254,53 @@ class Frames:
         return (a * (1 - f) + self.get(i + 1) * f).astype(np.uint8)
 
 
+class MultiFrames:
+    """Frames for a multi-clip edit. Source position x is in output frames from START (as `plan` makes it);
+    x picks the clip for its 2-beat segment and the clip time from that clip's sync."""
+
+    def __init__(self, clips, order):
+        self.clips, self.order = clips, order
+        self.cache = {}
+
+    def seg(self, x):
+        return int(min(max(x / FPS / (SEG_BEATS * BEAT), 0), len(self.order) - 1))
+
+    def face(self, x):
+        return self.clips[self.order[self.seg(x)]][1]
+
+    def clip_time(self, key, t):
+        kind, *args = self.clips[key][2]
+        if kind == "song":
+            return t - args[0]
+        starts, s = args
+        L = int(min(max((t - START) / LINE, 0), len(starts) - 1))
+        return starts[L] + s * (t - (START + L * LINE))
+
+    def load(self, si):
+        """Decode one segment's frames (with a margin either side) at the output frame rate."""
+        if si not in self.cache:
+            key = self.order[si]
+            path = os.path.join(DEC4_DIR, self.clips[key][0])
+            t0 = START + si * SEG_BEATS * BEAT
+            c0 = max(0.0, min(self.clip_time(key, t0), self.clip_time(key, t0 + SEG_BEATS * BEAT)) - 1.0)
+            c1 = max(self.clip_time(key, t0), self.clip_time(key, t0 + SEG_BEATS * BEAT)) + 0.5
+            cmd = [FF, "-v", "error", "-ss", f"{c0:.3f}", "-i", path, "-t", f"{c1 - c0:.3f}",
+                   "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+            raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+            self.cache[si] = (c0, np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3))
+            for old in [k for k in self.cache if k < si - 2]:
+                del self.cache[old]
+        return self.cache[si]
+
+    def at(self, x):
+        si = self.seg(x)
+        c0, fr = self.load(si)
+        ct = self.clip_time(self.order[si], START + x / FPS)
+        j = int(min(max(round((ct - c0) * FPS), 0), len(fr) - 1))
+        return fr[j]
+
+
 def glow_layer(lay):
     """Soft bloom from a text-only layer."""
     small = Image.fromarray(lay[::4, ::4])
@@ -259,7 +329,10 @@ def render(name, sheet=False):
     beat_len = BEAT * FPS
     combo = 0
 
-    frames = Frames()
+    global FACE
+    face0 = FACE
+    multi = MultiFrames(SOURCES[V["clips"]], V["order"]) if V.get("clips") else None
+    frames = multi or Frames()
     prev = None
     out_frames = []
     picks = set(np.linspace(0, n - 1, 8).astype(int)) if sheet else None
@@ -277,6 +350,7 @@ def render(name, sheet=False):
 
     for i in range(n):
         raw = frames.at(src[i])
+        FACE = multi.face(src[i]) if multi else face0
         t = START + i / FPS
         b = int(i / beat_len + 1e-6)
         k = f.kick[i]
